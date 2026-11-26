@@ -1,0 +1,2 @@
+"recipient_email","recipient_name","subject","badge_label","message_body","event_topic","timestamp","action_url","action_label"
+"alex.smith@example.com","Alex Smith","System Notification","ALERT","This is an automated notification from DoMail.","Service Health","2026-09-26 12:00:00 UTC","https://example.com/alerts","View System Status"

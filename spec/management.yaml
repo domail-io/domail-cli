@@ -1,0 +1,2997 @@
+swagger: '2.0'
+info:
+  description: Api Documentation
+  version: '1.0'
+  title: Api Documentation
+  termsOfService: urn:tos
+  contact: {}
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0
+host: localhost:8080
+basePath: /
+tags:
+  - name: administration-controller
+    description: Administration Controller
+  - name: basic-error-controller
+    description: Basic Error Controller
+  - name: blacklist-controller
+    description: Blacklist Controller
+  - name: communication-controller
+    description: Communication Controller
+  - name: configuration-controller
+    description: Configuration Controller
+  - name: monitoring-controller
+    description: Monitoring Controller
+  - name: operation-handler
+    description: Operation Handler
+  - name: statistics-controller
+    description: Statistics Controller
+  - name: status-controller
+    description: Status Controller
+  - name: web-mvc-links-handler
+    description: Web Mvc Links Handler
+paths:
+  /actuator:
+    get:
+      tags:
+        - web-mvc-links-handler
+      summary: links
+      operationId: linksUsingGET
+      produces:
+        - application/json
+        - application/vnd.spring-boot.actuator.v2+json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+              additionalProperties:
+                $ref: '#/definitions/Link'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /actuator/health:
+    get:
+      tags:
+        - operation-handler
+      summary: handle
+      operationId: handleUsingGET_2
+      produces:
+        - application/json
+        - application/vnd.spring-boot.actuator.v2+json
+      parameters:
+        - in: body
+          name: body
+          description: body
+          required: false
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /actuator/health/{component}:
+    get:
+      tags:
+        - operation-handler
+      summary: handle
+      operationId: handleUsingGET_1
+      produces:
+        - application/json
+        - application/vnd.spring-boot.actuator.v2+json
+      parameters:
+        - in: body
+          name: body
+          description: body
+          required: false
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /actuator/health/{component}/{instance}:
+    get:
+      tags:
+        - operation-handler
+      summary: handle
+      operationId: handleUsingGET
+      produces:
+        - application/json
+        - application/vnd.spring-boot.actuator.v2+json
+      parameters:
+        - in: body
+          name: body
+          description: body
+          required: false
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /actuator/info:
+    get:
+      tags:
+        - operation-handler
+      summary: handle
+      operationId: handleUsingGET_3
+      produces:
+        - application/json
+        - application/vnd.spring-boot.actuator.v2+json
+      parameters:
+        - in: body
+          name: body
+          description: body
+          required: false
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteAllScenarioConstant:
+    post:
+      tags:
+        - configuration-controller
+      summary: deleteAllScenarioConstant
+      operationId: deleteAllScenarioConstantUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: ids
+          description: ids
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteConstant:
+    post:
+      tags:
+        - configuration-controller
+      summary: deleteConstant
+      operationId: deleteConstantUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteRole:
+    post:
+      tags:
+        - administration-controller
+      summary: deleteRole
+      operationId: deleteRoleUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: groupRole
+          description: groupRole
+          required: true
+          schema:
+            $ref: '#/definitions/Role'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteScenario:
+    post:
+      tags:
+        - configuration-controller
+      summary: deleteScenario
+      operationId: deleteScenarioUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteScenarioConstant:
+    post:
+      tags:
+        - configuration-controller
+      summary: deleteScenarioConstant
+      operationId: deleteScenarioConstantUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/deleteScript:
+    post:
+      tags:
+        - configuration-controller
+      summary: deleteScript
+      operationId: deleteScriptUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/disableBlackList:
+    post:
+      tags:
+        - blacklist-controller
+      summary: disableBlackList
+      operationId: disableBlackListUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/BlacklistActionParam'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/doCancel:
+    post:
+      tags:
+        - communication-controller
+      summary: doCancel
+      operationId: doCancelUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: ids
+          description: ids
+          required: true
+          schema:
+            $ref: '#/definitions/CommunicationActionParams'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/doDownload:
+    post:
+      tags:
+        - communication-controller
+      summary: doDownload
+      operationId: doDownloadUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      parameters:
+        - in: body
+          name: ids
+          description: ids
+          required: true
+          schema:
+            $ref: '#/definitions/CommunicationActionParams'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/doReprocess:
+    post:
+      tags:
+        - communication-controller
+      summary: doReprocess
+      operationId: doReprocessUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: ids
+          description: ids
+          required: true
+          schema:
+            $ref: '#/definitions/CommunicationActionParams'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/doResend:
+    post:
+      tags:
+        - communication-controller
+      summary: doResend
+      operationId: doResendUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: ids
+          description: ids
+          required: true
+          schema:
+            $ref: '#/definitions/CommunicationActionParams'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/enableBlackList:
+    post:
+      tags:
+        - blacklist-controller
+      summary: enableBlackList
+      operationId: enableBlackListUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/BlacklistActionParam'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getAllView:
+    post:
+      tags:
+        - communication-controller
+      summary: getAllView
+      operationId: getAllViewUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getArchive:
+    post:
+      tags:
+        - communication-controller
+      summary: getArchive
+      operationId: getArchiveUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getAvailableScenarioConstants:
+    post:
+      tags:
+        - configuration-controller
+      summary: getAvailableScenarioConstants
+      operationId: getAvailableScenarioConstantsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getBlackList:
+    post:
+      tags:
+        - blacklist-controller
+      summary: getBlackList
+      operationId: getBlackListUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getCOARData:
+    post:
+      tags:
+        - communication-controller
+      summary: getArchive
+      operationId: getArchiveUsingPOST_1
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getCodeCompletion:
+    post:
+      tags:
+        - configuration-controller
+      summary: getCodeCompletion
+      operationId: getCodeCompletionUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getConstants:
+    post:
+      tags:
+        - configuration-controller
+      summary: getConstants
+      operationId: getConstantsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getDefaultScriptContent:
+    get:
+      tags:
+        - configuration-controller
+      summary: getDefaultScriptContent
+      operationId: getDefaultScriptContentUsingGET
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    post:
+      tags:
+        - configuration-controller
+      summary: getDefaultScriptContent
+      operationId: getDefaultScriptContentUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getDistinctEmails:
+    post:
+      tags:
+        - communication-controller
+      summary: getDistinctEmails
+      operationId: getDistinctEmailsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getDownloadFromCoar:
+    post:
+      tags:
+        - communication-controller
+      summary: getDownloadFromCoar
+      operationId: getDownloadFromCoarUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      parameters:
+        - in: body
+          name: idRunidDocId
+          description: idRunidDocId
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunidDocid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getEmailLogs:
+    post:
+      tags:
+        - communication-controller
+      summary: getEmailLogs
+      operationId: getEmailLogsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getEmailRequests:
+    post:
+      tags:
+        - communication-controller
+      summary: getEmailRequests
+      operationId: getEmailRequestsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getEmails:
+    post:
+      tags:
+        - communication-controller
+      summary: getEmails
+      operationId: getEmailsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getEmlFileData:
+    post:
+      tags:
+        - communication-controller
+      summary: getEmlFileData
+      operationId: getEmlFileDataUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getEmlFileInfo:
+    post:
+      tags:
+        - communication-controller
+      summary: getEmlFileInfo
+      operationId: getEmlFileInfoUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getGroupAddress:
+    post:
+      tags:
+        - statistics-controller
+      summary: getGroupAddress
+      operationId: getGroupAddressUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getGroupCategories:
+    post:
+      tags:
+        - statistics-controller
+      summary: getGroupCategories
+      operationId: getGroupCategoriesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getGroupOperations:
+    post:
+      tags:
+        - statistics-controller
+      summary: getGroupOperations
+      operationId: getGroupOperationsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getGroupScenarios:
+    post:
+      tags:
+        - statistics-controller
+      summary: getGroupScenarios
+      operationId: getGroupScenariosUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getGroupTags:
+    post:
+      tags:
+        - statistics-controller
+      summary: getGroupTags
+      operationId: getGroupTagsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getIXOSData:
+    post:
+      tags:
+        - communication-controller
+      summary: getArchiveIxos
+      operationId: getArchiveIxosUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getInstances:
+    post:
+      tags:
+        - administration-controller
+      summary: getInstances
+      operationId: getInstancesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getLoggedUser:
+    get:
+      tags:
+        - status-controller
+      summary: getLoggedUser
+      operationId: getLoggedUserUsingGET
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getParameters:
+    post:
+      tags:
+        - administration-controller
+      summary: getParameters
+      operationId: getParametersUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getPreview:
+    post:
+      tags:
+        - communication-controller
+      summary: getPreview
+      operationId: getPreviewUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getPreviewAttachment:
+    post:
+      tags:
+        - communication-controller
+      summary: getPreviewAttachment
+      operationId: getPreviewAttachmentUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/Filename'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getPreviewHtmlText:
+    post:
+      tags:
+        - communication-controller
+      summary: getPreviewHtmlText
+      operationId: getPreviewHtmlTextUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getPreviewPlainText:
+    post:
+      tags:
+        - communication-controller
+      summary: getPreviewPlainText
+      operationId: getPreviewPlainTextUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/IdRunid'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getQueues:
+    get:
+      tags:
+        - monitoring-controller
+      summary: getQueues
+      operationId: getQueuesUsingGET
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    post:
+      tags:
+        - monitoring-controller
+      summary: getQueues
+      operationId: getQueuesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getRoles:
+    post:
+      tags:
+        - administration-controller
+      summary: getRoles
+      operationId: getRolesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getRuns:
+    post:
+      tags:
+        - communication-controller
+      summary: getRuns
+      operationId: getRunsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getScenarioConstants:
+    post:
+      tags:
+        - configuration-controller
+      summary: getScenarioConstants
+      operationId: getScenarioConstantsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getScenarios:
+    post:
+      tags:
+        - configuration-controller
+      summary: getScenarios
+      operationId: getScenariosUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getScript:
+    post:
+      tags:
+        - configuration-controller
+      summary: getScript
+      operationId: getScriptUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: id
+          description: id
+          required: true
+          schema:
+            $ref: '#/definitions/ScriptIdFilter'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getScriptBuilder:
+    post:
+      tags:
+        - configuration-controller
+      summary: getScriptBuilder
+      operationId: getScriptBuilderUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getScripts:
+    post:
+      tags:
+        - configuration-controller
+      summary: getScripts
+      operationId: getScriptsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getServices:
+    get:
+      tags:
+        - monitoring-controller
+      summary: getServices
+      operationId: getServicesUsingGET
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    post:
+      tags:
+        - monitoring-controller
+      summary: getServices
+      operationId: getServicesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getStatisticsRequest:
+    post:
+      tags:
+        - statistics-controller
+      summary: getStatisticsRequest
+      operationId: getStatisticsRequestUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getStatisticsRequestStatus:
+    post:
+      tags:
+        - statistics-controller
+      summary: getStatisticsRequestStatus
+      operationId: getStatisticsRequestStatusUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getStatisticsRequestTimeRange:
+    post:
+      tags:
+        - statistics-controller
+      summary: getStatisticsRequestTimeRange
+      operationId: getStatisticsRequestTimeRangeUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getTasks:
+    post:
+      tags:
+        - communication-controller
+      summary: getTasks
+      operationId: getTasksUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getUsers:
+    post:
+      tags:
+        - administration-controller
+      summary: getUsers
+      operationId: getUsersUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/RequestParamsGeneralInfo'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/getXmlSource:
+    post:
+      tags:
+        - communication-controller
+      summary: getXmlSource
+      operationId: getXmlSourceUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: param
+          description: param
+          required: true
+          schema:
+            $ref: '#/definitions/XmlSourceRequest'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/isActive:
+    get:
+      tags:
+        - status-controller
+      summary: isActive
+      operationId: isActiveUsingGET
+      produces:
+        - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/purgeQueue:
+    post:
+      tags:
+        - monitoring-controller
+      summary: purgeQueue
+      operationId: purgeQueueUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: queueName
+          description: queueName
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/removeBlackList:
+    post:
+      tags:
+        - blacklist-controller
+      summary: removeBlackList
+      operationId: removeBlackListUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/BlacklistActionParam'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/resetBlackList:
+    post:
+      tags:
+        - blacklist-controller
+      summary: resetBlackList
+      operationId: resetBlackListUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: params
+          description: params
+          required: true
+          schema:
+            $ref: '#/definitions/BlacklistActionParam'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/startServices:
+    post:
+      tags:
+        - monitoring-controller
+      summary: startServices
+      operationId: startServicesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: servicesList
+          description: servicesList
+          required: true
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/MonitoringServices'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/stopServices:
+    post:
+      tags:
+        - monitoring-controller
+      summary: stopServices
+      operationId: stopServicesUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: servicesList
+          description: servicesList
+          required: true
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/MonitoringServices'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/testRun:
+    post:
+      tags:
+        - configuration-controller
+      summary: testRun
+      operationId: testRunUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: script
+          description: script
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateConstant:
+    post:
+      tags:
+        - configuration-controller
+      summary: updateConstant
+      operationId: updateConstantUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: constantScript
+          description: constantScript
+          required: true
+          schema:
+            $ref: '#/definitions/ConstantScript'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateGroupRole:
+    post:
+      tags:
+        - administration-controller
+      summary: updateGroupRole
+      operationId: updateGroupRoleUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: groupRole
+          description: groupRole
+          required: true
+          schema:
+            $ref: '#/definitions/Role'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateScenario:
+    post:
+      tags:
+        - configuration-controller
+      summary: updateScenario
+      operationId: updateScenarioUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: procScenario
+          description: procScenario
+          required: true
+          schema:
+            $ref: '#/definitions/ProcScenario'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateScenarioConstant:
+    post:
+      tags:
+        - configuration-controller
+      summary: updateScenarioConstant
+      operationId: updateScenarioConstantUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: constantScenario
+          description: constantScenario
+          required: true
+          schema:
+            $ref: '#/definitions/ConstantScenario'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateScript:
+    post:
+      tags:
+        - configuration-controller
+      summary: updateScript
+      operationId: updateScriptUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: procScript
+          description: procScript
+          required: true
+          schema:
+            $ref: '#/definitions/ProcScript'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /domic/updateUser:
+    post:
+      tags:
+        - administration-controller
+      summary: updateUser
+      operationId: updateUserUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: user
+          description: user
+          required: true
+          schema:
+            $ref: '#/definitions/User'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+  /error:
+    get:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingGET
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    head:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingHEAD
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+      deprecated: false
+    post:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    put:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingPUT
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      deprecated: false
+    delete:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingDELETE
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+      deprecated: false
+    options:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingOPTIONS
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+      deprecated: false
+    patch:
+      tags:
+        - basic-error-controller
+      summary: error
+      operationId: errorUsingPATCH
+      consumes:
+        - application/json
+      produces:
+        - '*/*'
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            additionalProperties:
+              type: object
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+      deprecated: false
+  /login/:
+    post:
+      summary: Log in
+      description: Here you can log in
+      operationId: loginUsingPOST
+      parameters:
+        - name: password
+          in: query
+          description: The password
+          required: false
+          type: string
+        - name: username
+          in: query
+          description: The username
+          required: false
+          type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+definitions:
+  BlacklistActionParam:
+    type: object
+    properties:
+      all:
+        type: boolean
+      emailAddrs:
+        type: array
+        items:
+          type: string
+      filter:
+        type: object
+    title: BlacklistActionParam
+  CommunicationActionParams:
+    type: object
+    properties:
+      all:
+        type: boolean
+      emails:
+        type: array
+        items:
+          $ref: '#/definitions/Email'
+      filter:
+        type: object
+      format:
+        type: string
+      ids:
+        type: array
+        items:
+          type: integer
+          format: int64
+      newEmails:
+        type: array
+        items:
+          type: string
+    title: CommunicationActionParams
+  ConstantScenario:
+    type: object
+    properties:
+      changed:
+        $ref: '#/definitions/Timestamp'
+      changedBy:
+        type: string
+      created:
+        $ref: '#/definitions/Timestamp'
+      createdBy:
+        type: string
+      id:
+        type: integer
+        format: int32
+      paramsScript:
+        $ref: '#/definitions/ParamsScript'
+      scenarioId:
+        type: integer
+        format: int32
+      value:
+        type: string
+    title: ConstantScenario
+  ConstantScript:
+    type: object
+    properties:
+      changed:
+        $ref: '#/definitions/Timestamp'
+      changedby:
+        type: string
+      created:
+        $ref: '#/definitions/Timestamp'
+      createdby:
+        type: string
+      id:
+        type: integer
+        format: int32
+      name:
+        type: string
+      value:
+        type: string
+    title: ConstantScript
+  Email:
+    type: object
+    properties:
+      address:
+        type: string
+      ccInst:
+        type: string
+      domain:
+        type: string
+      id:
+        type: integer
+        format: int64
+      messageid:
+        type: string
+      name:
+        type: string
+      num:
+        type: integer
+        format: int32
+      runid:
+        type: integer
+        format: int32
+      sentTime:
+        $ref: '#/definitions/Timestamp'
+      stringDeliveryState:
+        type: string
+      stringState:
+        type: string
+    title: Email
+  Filename:
+    type: object
+    properties:
+      filename:
+        type: string
+      name:
+        type: string
+    title: Filename
+  GroupRole:
+    type: object
+    properties:
+      groupRoleParameters:
+        type: array
+        items:
+          $ref: '#/definitions/GroupRoleParameters'
+      rola:
+        type: string
+    title: GroupRole
+  GroupRoleParameters:
+    type: object
+    properties:
+      parameter:
+        type: string
+      value:
+        type: string
+    title: GroupRoleParameters
+  IdRunid:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      idNumRunid:
+        $ref: '#/definitions/IdRunid'
+      idRunid:
+        $ref: '#/definitions/IdRunid'
+      runid:
+        type: integer
+        format: int64
+    title: IdRunid
+  IdRunidDocid:
+    type: object
+    properties:
+      docid:
+        type: string
+      id:
+        type: integer
+        format: int64
+      idNumRunid:
+        $ref: '#/definitions/IdRunid'
+      idRunid:
+        $ref: '#/definitions/IdRunid'
+      runid:
+        type: integer
+        format: int64
+    title: IdRunidDocid
+  Link:
+    type: object
+    properties:
+      href:
+        type: string
+      templated:
+        type: boolean
+    title: Link
+  Map«string,Link»:
+    type: object
+    title: Map«string,Link»
+    additionalProperties:
+      $ref: '#/definitions/Link'
+  ModelAndView:
+    type: object
+    properties:
+      empty:
+        type: boolean
+      model:
+        type: object
+      modelMap:
+        type: object
+        additionalProperties:
+          type: object
+      reference:
+        type: boolean
+      status:
+        type: string
+        enum:
+          - 100 CONTINUE
+          - 101 SWITCHING_PROTOCOLS
+          - 102 PROCESSING
+          - 103 CHECKPOINT
+          - 200 OK
+          - 201 CREATED
+          - 202 ACCEPTED
+          - 203 NON_AUTHORITATIVE_INFORMATION
+          - 204 NO_CONTENT
+          - 205 RESET_CONTENT
+          - 206 PARTIAL_CONTENT
+          - 207 MULTI_STATUS
+          - 208 ALREADY_REPORTED
+          - 226 IM_USED
+          - 300 MULTIPLE_CHOICES
+          - 301 MOVED_PERMANENTLY
+          - 302 FOUND
+          - 302 MOVED_TEMPORARILY
+          - 303 SEE_OTHER
+          - 304 NOT_MODIFIED
+          - 305 USE_PROXY
+          - 307 TEMPORARY_REDIRECT
+          - 308 PERMANENT_REDIRECT
+          - 400 BAD_REQUEST
+          - 401 UNAUTHORIZED
+          - 402 PAYMENT_REQUIRED
+          - 403 FORBIDDEN
+          - 404 NOT_FOUND
+          - 405 METHOD_NOT_ALLOWED
+          - 406 NOT_ACCEPTABLE
+          - 407 PROXY_AUTHENTICATION_REQUIRED
+          - 408 REQUEST_TIMEOUT
+          - 409 CONFLICT
+          - 410 GONE
+          - 411 LENGTH_REQUIRED
+          - 412 PRECONDITION_FAILED
+          - 413 PAYLOAD_TOO_LARGE
+          - 413 REQUEST_ENTITY_TOO_LARGE
+          - 414 URI_TOO_LONG
+          - 414 REQUEST_URI_TOO_LONG
+          - 415 UNSUPPORTED_MEDIA_TYPE
+          - 416 REQUESTED_RANGE_NOT_SATISFIABLE
+          - 417 EXPECTATION_FAILED
+          - 418 I_AM_A_TEAPOT
+          - 419 INSUFFICIENT_SPACE_ON_RESOURCE
+          - 420 METHOD_FAILURE
+          - 421 DESTINATION_LOCKED
+          - 422 UNPROCESSABLE_ENTITY
+          - 423 LOCKED
+          - 424 FAILED_DEPENDENCY
+          - 426 UPGRADE_REQUIRED
+          - 428 PRECONDITION_REQUIRED
+          - 429 TOO_MANY_REQUESTS
+          - 431 REQUEST_HEADER_FIELDS_TOO_LARGE
+          - 451 UNAVAILABLE_FOR_LEGAL_REASONS
+          - 500 INTERNAL_SERVER_ERROR
+          - 501 NOT_IMPLEMENTED
+          - 502 BAD_GATEWAY
+          - 503 SERVICE_UNAVAILABLE
+          - 504 GATEWAY_TIMEOUT
+          - 505 HTTP_VERSION_NOT_SUPPORTED
+          - 506 VARIANT_ALSO_NEGOTIATES
+          - 507 INSUFFICIENT_STORAGE
+          - 508 LOOP_DETECTED
+          - 509 BANDWIDTH_LIMIT_EXCEEDED
+          - 510 NOT_EXTENDED
+          - 511 NETWORK_AUTHENTICATION_REQUIRED
+      view:
+        $ref: '#/definitions/View'
+      viewName:
+        type: string
+    title: ModelAndView
+  MonitoringServices:
+    type: object
+    properties:
+      active:
+        type: string
+      description:
+        type: string
+      load:
+        type: string
+      sub:
+        type: string
+      unit:
+        type: string
+    title: MonitoringServices
+  ParamsScript:
+    type: object
+    properties:
+      defaultValue:
+        type: string
+      displayName:
+        type: string
+      name:
+        type: string
+    title: ParamsScript
+  ProcScenario:
+    type: object
+    properties:
+      category:
+        type: string
+      ccInst:
+        type: string
+      changed:
+        $ref: '#/definitions/Timestamp'
+      changedBy:
+        type: string
+      created:
+        $ref: '#/definitions/Timestamp'
+      createdBy:
+        type: string
+      description:
+        type: string
+      enabled:
+        type: boolean
+      id:
+        type: integer
+        format: int64
+      operation:
+        type: string
+      priority:
+        type: boolean
+      scenario:
+        type: string
+      scriptId:
+        type: integer
+        format: int64
+      scriptName:
+        type: string
+      sysId:
+        type: string
+    title: ProcScenario
+  ProcScript:
+    type: object
+    properties:
+      changed:
+        $ref: '#/definitions/Timestamp'
+      changedBy:
+        type: string
+      created:
+        $ref: '#/definitions/Timestamp'
+      createdBy:
+        type: string
+      description:
+        type: string
+      disabled:
+        type: boolean
+      id:
+        type: integer
+        format: int64
+      name:
+        type: string
+      saveToCoar:
+        type: boolean
+      script:
+        type: string
+      sendEmail:
+        type: boolean
+    title: ProcScript
+  RequestParamsGeneralInfo:
+    type: object
+    properties:
+      _start:
+        type: integer
+        format: int32
+      paging:
+        type: boolean
+      _limit:
+        type: integer
+        format: int32
+      _order:
+        type: string
+        enum:
+          - ASC
+          - DESC
+      _sort:
+        type: string
+      filter:
+        type: object
+      group:
+        type: object
+    title: RequestParamsGeneralInfo
+  Role:
+    type: object
+    properties:
+      createdby:
+        type: string
+      groupRoles:
+        type: array
+        items:
+          $ref: '#/definitions/GroupRole'
+      kod:
+        type: string
+      popis:
+        type: string
+      rola:
+        type: string
+      typ:
+        type: string
+    title: Role
+  ScriptIdFilter:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+    title: ScriptIdFilter
+  Timestamp:
+    type: object
+    properties:
+      date:
+        type: integer
+        format: int32
+      day:
+        type: integer
+        format: int32
+      hours:
+        type: integer
+        format: int32
+      minutes:
+        type: integer
+        format: int32
+      month:
+        type: integer
+        format: int32
+      nanos:
+        type: integer
+        format: int32
+      seconds:
+        type: integer
+        format: int32
+      time:
+        type: integer
+        format: int64
+      timezoneOffset:
+        type: integer
+        format: int32
+      year:
+        type: integer
+        format: int32
+    title: Timestamp
+  User:
+    type: object
+    properties:
+      displayName:
+        type: string
+      email:
+        type: string
+      enabled:
+        type: boolean
+      instances:
+        type: array
+        items:
+          $ref: '#/definitions/UserInstance'
+      typ:
+        type: string
+      uname:
+        type: string
+      userRoles:
+        type: array
+        items:
+          $ref: '#/definitions/UserRole'
+    title: User
+  UserInstance:
+    type: object
+    properties:
+      configuration:
+        type: boolean
+      instance:
+        type: string
+      useradmin:
+        type: boolean
+    title: UserInstance
+  UserRole:
+    type: object
+    properties:
+      rola:
+        type: string
+      userRoleParameters:
+        type: array
+        items:
+          $ref: '#/definitions/UserRoleParameters'
+      userRoleParamters:
+        type: array
+        items:
+          $ref: '#/definitions/UserRoleParameters'
+    title: UserRole
+  UserRoleParameters:
+    type: object
+    properties:
+      parameter:
+        type: string
+      value:
+        type: string
+    title: UserRoleParameters
+  View:
+    type: object
+    properties:
+      contentType:
+        type: string
+    title: View
+  XmlSourceRequest:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+    title: XmlSourceRequest
