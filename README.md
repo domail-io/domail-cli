@@ -38,6 +38,8 @@ Lightweight cross-platform command-line interface and Model Context Protocol (MC
 
 ## Installation
 
+> **Prerequisite**: `domail-cli` is a client CLI and MCP server (installed as the `domail` binary) — it does **not** run a standalone Domail server. To use it, you need an active **Domail Cloud** tenant or **Domail On-Premise VM** instance ([domail.io](https://domail.io)).
+
 ### Via Go Install (Go 1.21+)
 ```bash
 go install github.com/domail-io/domail-cli/cmd/domail@latest
