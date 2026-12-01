@@ -3,12 +3,12 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - 'v*.*.*'
 
 permissions:
   contents: write
   id-token: write
-  packages: write
+  attestations: write
 
 jobs:
   goreleaser:
@@ -26,19 +26,23 @@ jobs:
           check-latest: true
           cache: true
 
+      - name: Install Syft
+        uses: anchore/sbom-action/download-syft@v0.17.0
+
       - name: Install Cosign
         uses: sigstore/cosign-installer@v3.5.0
 
-      - name: Install Syft
-        uses: anchore/sbom-action/download-syft@v0.16.0
-
       - name: Run GoReleaser
-        uses: goreleaser/goreleaser-action@v5
+        uses: goreleaser/goreleaser-action@v6
         with:
           distribution: goreleaser
-          version: latest
+          version: '~> v2'
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
-          SCOOP_BUCKET_GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+
+      - name: Generate SLSA Attestation
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: "dist/checksums.txt"

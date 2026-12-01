@@ -78,8 +78,9 @@ homebrew_casks:
       owner: domail-io
       name: homebrew-tap
       branch: main
+      token: "{{ .Env.RELEASE_PAT }}"
     homepage: "https://domail.io"
-    description: "Domail command-line interface and Model Context Protocol (MCP) server"
+    description: "Client CLI and MCP server for Domail Cloud & On-Premise instances"
     license: "MIT"
     skip_upload: auto
 
@@ -89,7 +90,8 @@ scoops:
       owner: domail-io
       name: scoop-bucket
       branch: main
+      token: "{{ .Env.RELEASE_PAT }}"
     homepage: "https://domail.io"
-    description: "Domail command-line interface and Model Context Protocol (MCP) server"
+    description: "Client CLI and MCP server for Domail Cloud & On-Premise instances"
     license: "MIT"
     skip_upload: auto
